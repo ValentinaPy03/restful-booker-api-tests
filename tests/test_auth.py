@@ -1,4 +1,5 @@
 import requests
+import pytest
 
 BASE_URL = "https://restful-booker.herokuapp.com"
 payload_auth = {
@@ -19,16 +20,19 @@ payload_auth_wrong_login = {
 
 def test_successful_create_token():
     response = requests.post(f"{BASE_URL}/auth", json=payload_auth)
+    body = response.json
 
     assert response.status_code == 200
-    assert 'token' in response.json()
-    assert len(response.json()['token']) > 0
+    assert 'token' in body()
+    assert len(body()['token']) > 0
 
+@pytest.mark.xfail(reason="Bug #1: POST /auth returns 200 for invalid credentials", strict=True)
 def test_wrong_password():
     response = requests.post(f"{BASE_URL}/auth", json=payload_auth_wrong_password)
 
     assert response.status_code == 401
 
+@pytest.mark.xfail(reason="Bug #1: POST /auth returns 200 for invalid credentials", strict=True)
 def test_wrong_login():
     response = requests.post(f"{BASE_URL}/auth", json=payload_auth_wrong_login)
 
