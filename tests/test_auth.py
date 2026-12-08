@@ -23,8 +23,8 @@ def test_successful_create_token():
     body = response.json
 
     assert response.status_code == 200
-    assert 'token' in body()
-    assert len(body()['token']) > 0
+    assert 'token' in body
+    assert len(body['token']) > 0
 
 @pytest.mark.xfail(reason="Bug #1: POST /auth returns 200 for invalid credentials", strict=True)
 def test_wrong_password():
