@@ -20,7 +20,7 @@ payload_auth_wrong_login = {
 
 def test_successful_create_token():
     response = requests.post(f"{BASE_URL}/auth", json=payload_auth)
-    body = response.json
+    body = response.json()
 
     assert response.status_code == 200
     assert 'token' in body
